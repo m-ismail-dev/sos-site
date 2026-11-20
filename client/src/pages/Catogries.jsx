@@ -1,4 +1,10 @@
-import { AlignJustify, Siren } from "lucide-react";
+import {
+  AlignJustify,
+  Ambulance,
+  Bomb,
+  FireExtinguisher,
+  Siren,
+} from "lucide-react";
 import Card from "../components/Card";
 import Main from "../components/Main";
 
@@ -20,19 +26,19 @@ export default function Catogries() {
         icon={<Siren size={38} className="text-blue-900" />}
       />
       <Card
-        name={"police"}
-        tel={999}
-        icon={<Siren size={38} className="text-blue-900" />}
+        name={"Ambulance"}
+        tel={333}
+        icon={<Ambulance size={38} className="text-red-900" />}
       />
       <Card
-        name={"police"}
-        tel={999}
-        icon={<Siren size={38} className="text-blue-900" />}
+        name={"Fire Fighters"}
+        tel={666}
+        icon={<FireExtinguisher size={38} className="text-blue-900" />}
       />
       <Card
-        name={"police"}
-        tel={999}
-        icon={<Siren size={38} className="text-blue-900" />}
+        name={"National Center of Explosion Control"}
+        tel={1010}
+        icon={<Bomb size={38} className="text-red-600" />}
       />
     </Main>
   );

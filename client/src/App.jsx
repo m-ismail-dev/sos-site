@@ -2,17 +2,9 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import Card from "./components/Card";
 import Header from "./components/Header";
-import { Siren } from "lucide-react";
-import { getProviders } from "./api/api";
-import axios from "axios";
+import { Ambulance, Bomb, FireExtinguisher, Siren } from "lucide-react";
 
 function App() {
-  // const [providers, setProviders] = useState([]);
-  // const getData = async () => {
-  //   const res = await axios.get("http://localhost:3000/api/providers");
-  //   return res;
-  // };
-
   useEffect(function () {
     const getData = async () => {
       const res = await fetch("http://localhost:3000/api/providers");
@@ -31,19 +23,19 @@ function App() {
           icon={<Siren size={38} className="text-blue-900" />}
         />
         <Card
-          name={"police"}
-          tel={999}
-          icon={<Siren size={38} className="text-blue-900" />}
+          name={"Ambulance"}
+          tel={333}
+          icon={<Ambulance size={38} className="text-red-900" />}
         />
         <Card
-          name={"police"}
-          tel={999}
-          icon={<Siren size={38} className="text-blue-900" />}
+          name={"Fire Fighters"}
+          tel={666}
+          icon={<FireExtinguisher size={38} className="text-blue-900" />}
         />
         <Card
-          name={"police"}
-          tel={999}
-          icon={<Siren size={38} className="text-blue-900" />}
+          name={"National Center of Explosion Control"}
+          tel={1010}
+          icon={<Bomb size={38} className="text-red-600" />}
         />
       </div>
     </div>
