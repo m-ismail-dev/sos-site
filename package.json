@@ -1,0 +1,31 @@
+{
+  "name": "sos-site",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "main": "server/src/server.js",
+  "scripts": {
+    "install:all": "npm insatll && npm install --prefix server && npm install prefix client",
+    "db:generate": "npm run db:generate --prefix server",
+    "server:dev": "npm run dev --prefix server",
+    "client:dev": "npm run dev --prefix client",
+    "client:build": "npm run build --refix client",
+    "dev": "concurrently -n server,client --kill-others \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m-ismail-dev/sos-site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/m-ismail-dev/sos-site/issues"
+  },
+  "homepage": "https://github.com/m-ismail-dev/sos-site#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
