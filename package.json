@@ -8,6 +8,7 @@
     "install:all": "npm install --include=dev && npm install --prefix server --include=dev && npm install --prefix client --include=dev",
     "db:generate": "npm run db:generate --prefix server",
     "server:dev": "npm run dev --prefix server",
+    "server:starat": "npm run start --prefix server",
     "client:dev": "npm run dev --prefix client",
     "client:build": "npm run build --prefix client",
     "dev": "concurrently -n server,client --kill-others \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
