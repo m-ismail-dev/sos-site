@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// id serials are replaced by "GENERATED ALWAYS AS IDENTITY" in migration sql
+
+enum Urgency {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model Category {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  providers Provider[]
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  emergencies Emergency[]
+}
+
+model Provider {
+  id    Int     @id @default(autoincrement())
+  name  String  @unique
+  phone String
+  icon  String?
+  area  Area?   @relation(fields: [areaId], references: [id])
+
+  categoryId  Int
+  category    Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  emergencies Emergency[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  areaId    Int?
+}
+
+model Area {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  providers Provider[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Emergency {
+  id      Int     @id @default(autoincrement())
+  name    String  @unique
+  urgency Urgency
+
+  categoryId   Int
+  category     Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  providers    Provider[]
+  instructions Instruction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Instruction {
+  id Int @id @default(autoincrement())
+
+  order       Int
+  summery     String
+  details     String?
+  emergencyId Int
+  emergency   Emergency @relation(fields: [emergencyId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
