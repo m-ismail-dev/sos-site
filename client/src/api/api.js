@@ -4,9 +4,9 @@ export async function getProviders() {
   try {
     const res = await fetch(`${BASE_URL}/api/providers`);
 
-    const providers = await res.json();
+    const data = await res.json();
 
-    return providers;
+    return data;
   } catch (err) {
     console.log(err);
   }
