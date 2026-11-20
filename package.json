@@ -5,7 +5,7 @@
   "private": true,
   "main": "server/src/server.js",
   "scripts": {
-    "install:all": "npm insatll && npm install --prefix server && npm install prefix client",
+    "install:all": "npm install --include=dev && npm install --prefix server --include=dev && npm install prefix client --include=dev",
     "db:generate": "npm run db:generate --prefix server",
     "server:dev": "npm run dev --prefix server",
     "client:dev": "npm run dev --prefix client",
@@ -27,5 +27,9 @@
   "homepage": "https://github.com/m-ismail-dev/sos-site#readme",
   "devDependencies": {
     "concurrently": "^10.0.7"
+  },
+  "dependencies": {
+    "client": "^0.0.1",
+    "prefix": "^1.0.0"
   }
 }
