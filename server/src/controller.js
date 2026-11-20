@@ -8,15 +8,10 @@ export async function listCategories(req, res) {
 }
 
 export async function getCategory(req, res) {
-    try {
-        const category = await prisma.category.findUnique({ where: { id: req.params.id } });
-        return res.json({ category })
-    } catch (e) {
-        if (e.code === 'P2002') return res.status(404).json({ message: "Category not found" });
-        throw e;
-    }
+    const category = await prisma.category.findUnique({ where: { id: req.valid.params.id } });
+    if (category) return res.json({ category })
+    return res.status(404).json({ message: "Category not found" });
 }
-
 
 export async function listProviders(req, res) {
     const providers = await prisma.provider.findMany();
@@ -26,12 +21,8 @@ export async function listProviders(req, res) {
 }
 
 export async function getProvider(req, res) {
-    try {
-        const provider = await prisma.provider.findUnique({ where: { id: req.params.id } });
-        return res.json({ provider })
-    } catch (e) {
-        if (e.code === 'P2002') return res.status(404).json({ message: "Category not found" });
-        throw e;
-    }
+    const provider = await prisma.provider.findUnique({ where: { id: req.valid.params.id } });
+    if (provider) return res.json({ provider })
+    return res.status(404).json({ message: "provider not found" });
 }
 
