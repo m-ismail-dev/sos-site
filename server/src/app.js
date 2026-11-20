@@ -19,7 +19,7 @@ app.use((err, req, res, next) => {
     res.status(500).json({ message: "Something went wrong, try again later" })
 })
 
-const clientDir = path.join(import.meta.dirname, '../client/dist');
+const clientDir = path.join(import.meta.dirname, '../../client/dist');
 if (fs.existsSync(clientDir))
     app.use(express.static(clientDir))
     app.use(/(!=(\/api))/, (req, res) => {
