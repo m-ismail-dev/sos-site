@@ -1,5 +1,4 @@
 import { Copy, Phone } from "lucide-react";
-import { useState } from "react";
 import toast from "react-hot-toast";
 
 export default function Card({ name, icon, tel, details = "" }) {
@@ -13,7 +12,7 @@ export default function Card({ name, icon, tel, details = "" }) {
     }
   }
   return (
-    <div className="w-100 py-4 px-6 flex items-center justify-between bg-gray-200 rounded-xl text-gray-950">
+    <div className="w-100 py-4 px-6 flex items-center justify-between bg-white rounded-xl text-gray-950">
       <div className="flex items-center gap-8">
         {icon}
         <div>
