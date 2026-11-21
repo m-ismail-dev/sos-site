@@ -9,6 +9,7 @@ import morgan from 'morgan';
 import router from './router.js';
 
 const app = express();
+app.set('trust-proxy', 1)
 
 app.use(helmet());
 app.use(cors({ credentials: true, origin: process.env.ALLOWED_ORIGIN }));
