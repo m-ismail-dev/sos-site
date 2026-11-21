@@ -9,7 +9,7 @@ import morgan from 'morgan';
 import router from './router.js';
 
 const app = express();
-app.set('trust-proxy', 1)
+app.set('trust proxy', 1)
 
 app.use(helmet());
 app.use(cors({ credentials: true, origin: process.env.ALLOWED_ORIGIN }));
@@ -25,7 +25,7 @@ app.use((err, req, res, next) => {
 const clientDir = path.join(import.meta.dirname, '../../client/dist');
 if (fs.existsSync(clientDir))
     app.use(express.static(clientDir))
-    app.use(/(!=(\/api))/, (req, res) => {
+    app.use((req, res) => {
         res.sendFile(path.join(clientDir, 'index.html'));
     })
 
