@@ -4,11 +4,13 @@ import cors from 'cors';
 import helmet from 'helmet';
 import path from 'node:path';
 import fs from 'node:fs';
+import morgan from 'morgan';
 
 import router from './router.js';
 
 const app = express();
 
+app.use(morgan('combined'));
 app.use(helmet());
 app.use(cors({ credentials: true, origin: process.env.ALLOWED_ORIGIN }));
 
