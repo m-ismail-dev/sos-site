@@ -1,14 +1,18 @@
-import {
-  AlignJustify,
-  Ambulance,
-  Bomb,
-  FireExtinguisher,
-  Siren,
-} from "lucide-react";
+import { AlignJustify, Siren } from "lucide-react";
+import { DynamicIcon } from "lucide-react/dynamic";
+import toast from "react-hot-toast";
+
 import Card from "../components/Card";
 import Main from "../components/Main";
+import { useState, useEffect } from "react";
 
 export default function Catogries() {
+  const [categories, setcategories] = useState([]);
+
+  useEffect(function () {
+    fetch("http://localhost:3000/api/categories").then(res => res.json()).then(data => setcategories(data.categories)).catch(toast.error)
+  }, []);
+
   return (
     <Main className="max-w-4xl">
       <div className="bg-red-600 w-full rounded-xl py-4 mt-1 gap-8">
@@ -20,26 +24,23 @@ export default function Catogries() {
           Here you will find all emergancy service providers
         </p>
       </div>
-      <Card
-        name={"police"}
-        tel={999}
-        icon={<Siren size={38} className="text-blue-900" />}
-      />
-      <Card
-        name={"Ambulance"}
-        tel={333}
-        icon={<Ambulance size={38} className="text-red-900" />}
-      />
-      <Card
-        name={"Fire Fighters"}
-        tel={666}
-        icon={<FireExtinguisher size={38} className="text-blue-900" />}
-      />
-      <Card
-        name={"National Center of Explosion Control"}
-        tel={1010}
-        icon={<Bomb size={38} className="text-red-600" />}
-      />
-    </Main>
-  );
+      <div className="flex flex-col mt-6 gap-4">
+        {categories && categories.map(category => (
+          <div key={category.id} className="flex flex-col gap-3">
+            <h3 className="text-xl font-bold text-gray-900 border-b-2 border-red-600 pb-2">
+              {category.name}
+            </h3>
+            {category.providers.map(provider => (
+              <Card
+                key={provider.id}
+                name={provider.name}
+                tel={provider.phone}
+                icon={<DynamicIcon name={provider.name} size={38} className="text-blue-900" fallback={() => <Siren />} />}
+              />
+            ))}
+          </div>
+        ))}
+    </div>
+    </Main >
+  )
 }
