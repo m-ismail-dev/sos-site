@@ -38,7 +38,7 @@ export default function Catogries() {
                 key={provider.id}
                 name={provider.name}
                 tel={provider.phone}
-                icon={<DynamicIcon name={provider.name} size={38} className="text-blue-900" fallback={() => <Siren />} />}
+                icon={<DynamicIcon name={provider.icon} size={38} className="text-blue-900" fallback={() => <Siren />} />}
               />
             ))}
           </div>
