@@ -10,9 +10,9 @@ import router from './router.js';
 
 const app = express();
 
-app.use(morgan('combined'));
 app.use(helmet());
 app.use(cors({ credentials: true, origin: process.env.ALLOWED_ORIGIN }));
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
 app.use('/api', router);
 app.use('/api', (req, res) => res.status(404).json({ message: "Route not found" }));
