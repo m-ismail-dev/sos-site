@@ -1,14 +1,14 @@
 import prisma from './prisma.js';
 
 export async function listCategories(req, res) {
-    const categories = await prisma.category.findMany();
+    const categories = await prisma.category.findMany({ include: { providers: true } });
 
     if (categories) return res.json({ categories });
     else return res.status(404).json({ message: "No categories where found" })
 }
 
 export async function getCategory(req, res) {
-    const category = await prisma.category.findUnique({ where: { id: req.valid.params.id } });
+    const category = await prisma.category.findUnique({ where: { id: req.valid.params.id }, include: { providers: true } });
     if (category) return res.json({ category })
     return res.status(404).json({ message: "Category not found" });
 }
