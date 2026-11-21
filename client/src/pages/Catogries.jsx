@@ -10,7 +10,7 @@ export default function Catogries() {
   const [categories, setcategories] = useState([]);
 
   useEffect(function () {
-    fetch("http://localhost:3000/api/categories").then(res => res.json()).then(data => setcategories(data.categories)).catch(toast.error)
+    fetch((import.meta.env.VITE_API_URL || window.location.origin).replace(/\/$/, "") + "/api/categories").then(res => res.json()).then(data => setcategories(data.categories)).catch(toast.error)
   }, []);
 
   return (
