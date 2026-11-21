@@ -27,7 +27,7 @@ export default function Catogries() {
           Here you will find all emergancy service providers
         </p>
       </div>
-      <div className="flex flex-col mt-6 gap-4">
+      <div className="flex flex-col mt-6 gap-4" dir='rtl'>
         {categories && categories.filter(category => category.providers.length).map(category => (
           <div key={category.id} className="flex flex-col gap-3">
             <h3 className="text-xl font-bold text-gray-900 border-b-2 border-red-600 pb-2 text-center">

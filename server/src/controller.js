@@ -1,10 +1,20 @@
 import prisma from './prisma.js';
 
 export async function listCategories(req, res) {
-    const categories = await prisma.category.findMany({ include: { providers: true } });
+    const categories = await prisma.category.findMany({
+        include: {
+            providers: true,
+            emergencies: {
+                include: {
+                    instructions: { orderBy: { order: 'asc' } },
+                    providers: true
+                },
+                orderBy: { name: 'asc' }
+            }
+        }
+    });
 
-    if (categories) return res.json({ categories });
-    else return res.status(404).json({ message: "No categories where found" })
+    res.json({ categories });
 }
 
 export async function getCategory(req, res) {
@@ -25,4 +35,3 @@ export async function getProvider(req, res) {
     if (provider) return res.json({ provider })
     return res.status(404).json({ message: "provider not found" });
 }
-
