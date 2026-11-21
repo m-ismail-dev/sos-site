@@ -10,7 +10,10 @@ export default function Catogries() {
   const [categories, setcategories] = useState([]);
 
   useEffect(function () {
-    fetch((import.meta.env.VITE_API_URL || window.location.origin).replace(/\/$/, "") + "/api/categories").then(res => res.json()).then(data => setcategories(data.categories)).catch(toast.error)
+    fetch((import.meta.env.VITE_API_URL || window.location.origin).replace(/\/$/, "") + "/api/categories")
+      .then(res => res.json())
+      .then(data => setcategories(data.categories))
+      .catch(e => { console.error(e); toast.error('Failed to fetch') });
   }, []);
 
   return (
@@ -27,7 +30,7 @@ export default function Catogries() {
       <div className="flex flex-col mt-6 gap-4">
         {categories && categories.map(category => (
           <div key={category.id} className="flex flex-col gap-3">
-            <h3 className="text-xl font-bold text-gray-900 border-b-2 border-red-600 pb-2">
+            <h3 className="text-xl font-bold text-gray-900 border-b-2 border-red-600 pb-2 text-center">
               {category.name}
             </h3>
             {category.providers.map(provider => (
@@ -40,7 +43,7 @@ export default function Catogries() {
             ))}
           </div>
         ))}
-    </div>
+      </div>
     </Main >
   )
 }
