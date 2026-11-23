@@ -24,7 +24,7 @@ export default function Catogries() {
           <h2 className="font-semibold text-gray-100 text-3xl">Catogries</h2>
         </div>
         <p className="pl-5 text-gray-50">
-          Here you will find all emergancy service providers
+          Here you will find all emergency service providers
         </p>
       </div>
       <div className="flex flex-col mt-6 gap-4" dir='rtl'>

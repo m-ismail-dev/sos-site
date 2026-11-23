@@ -24,7 +24,7 @@ export default function Instructions() {
           <h2 className="font-semibold text-gray-100 text-3xl">Instructions</h2>
         </div>
         <p className="pl-5 text-gray-50">
-          Here you will find all instructions related to your emergancy
+          Here you will find all instructions related to your emergency
         </p>
       </div>
 

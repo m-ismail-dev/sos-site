@@ -12,7 +12,7 @@ export default function Header() {
       </Link>
       <div className="flex items-center justify-center gap-4 mb-4">
         <Ambulance size={38} color="white" />
-        <h2 className="font-semibold text-gray-100 text-3xl">Emergancy Call</h2>
+        <h2 className="font-semibold text-gray-100 text-3xl">Emergency Call</h2>
       </div>
     </div>
   );
